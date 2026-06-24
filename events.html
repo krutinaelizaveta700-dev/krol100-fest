@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КРОЛ100 - Мероприятия</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logo.png" alt="КРОЛ100">
+                </a>
+            </div>
+            <nav>
+                <a href="events.html" class="active">Мероприятия</a>
+                <a href="space.html">Пространство</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="events-page">
+            <h1>МЕРОПРИЯТИЯ</h1>
+            <p class="events-subtitle">Скорее регистрируйся!</p>
+            
+            <div class="events-grid">
+                <div class="event-card register-btn" data-event="glass">
+                    <img src="img/event1.png" alt="Бокал">
+                    <h3>Разбей бокал</h3>
+                    <p class="event-date">05.08.2026</p>
+                </div>
+                <div class="event-card register-btn" data-event="orchestra">
+                    <img src="img/event2.png" alt="Барабан">
+                    <h3>Битва оркестров</h3>
+                    <p class="event-date">09.07.2026</p>
+                </div>
+                <div class="event-card register-btn" data-event="rhythm">
+                    <img src="img/event3.png" alt="Кролик">
+                    <h3>Лови ритм</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-info--text">
+                    <img src="img/krol100.png" alt="КРОЛ100" class="footer-info--krol">
+                    <div class="footer-info--contacts">
+                        <p>Телефон: <a href="tel:+76767676767">+7 (676) 767-67-67</a></p>
+                        <p>Почта: <a href="mailto:krol100@festival.ru">krol100@festival.ru</a></p>
+                    </div>
+                    <div class="footer-info--date">
+                        <p>Дата проведения: 05.07.2026</p>
+                        <p>Г. Москва, ул. Центральная</p>
+                    </div>
+                </div>
+                <div class="footer-info--img">
+                    <img src="img/footer-bg.png" alt="Крол в баре">
+                </div>
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- Модальное окно для регистрации -->
+<div id="registerModal" class="modal">
+    <div class="modal-content event-modal">
+        <span class="close">&times;</span>
+        <div class="event-modal--img">
+            <img src="img/event1.png" alt="">
+        </div>
+        <div class="event-modal--main">
+            <h2 id="eventModalTitle">Битва оркестров</h2>
+            <p class="event-modal-date" id="eventModalDate">9 июля, главная сцена, 16:00</p>
+            <p class="event-modal-info">Участие бесплатное для зарегистрированных команд!</p>
+            <p class="event-modal-gift">Барабанные палочки с автографом в подарок</p>
+            <button id="registerButton" class="register-action-btn">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+        </div>
+    
+    </div>
+</div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

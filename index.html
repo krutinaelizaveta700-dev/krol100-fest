@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КРОЛ100 - Барабанный фестиваль</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logo.png" alt="КРОЛ100">
+                </a>
+            </div>
+            <nav>
+                <a href="events.html">Мероприятия</a>
+                <a href="space.html">Пространство</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <img src="img/krol100.png" alt="КРОЛ100">
+            <h1>Барабанный фестиваль кроликов</h1>
+            <button class="buy-tickets-btn">Купить билеты</button>
+        </section>
+
+        <section class="about">
+            <h2>О НАС</h2>
+            <div class="about-wrapper">
+                <p class="about-text">
+                    Первый в мире барабанный 
+                    фестиваль, созданный 
+                    специально для кроликов 
+                </p>
+                <p class="about-text">
+                    Фестиваль, который 
+                    интересен и музыкантам,<br> 
+                    и семьям, и просто 
+                    любителям веселого ритма
+
+                </p>
+            </div>
+            
+        </section>
+
+        <section class="program">
+            <h2>ПРОГРАММА</h2>
+            <div class="program-items">
+                <div class="program-item">
+                    <span class="time">12:00</span>
+                    <span class="event">Открытие фестиваля</span>
+                </div>
+                <div class="program-item">
+                    <span class="time">13:00</span>
+                    <span class="event">Мастер-класс «Ритм»</span>
+                </div>
+                <div class="program-item">
+                    <span class="time">15:00</span>
+                    <span class="event">Конкурсы</span>
+                </div>
+                <div class="program-item">
+                    <span class="time">17:00</span>
+                    <span class="event">Концерт «КРОЛ 100»</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="tickets">
+            <h2>БИЛЕТЫ</h2>
+            <div class="tickets-grid">
+                <div class="ticket-card">
+                    <h3>Стандартный</h3>
+                    <p class="price">500 руб</p>
+                    <button class="buy-ticket-btn" data-type="standard">Купить</button>
+                </div>
+                <div class="ticket-card">
+                    <h3>Семейный</h3>
+                    <p class="price">650 руб</p>
+                    <p class="ticket-feature">2 взрослых и&nbsp;ребенок</p>
+                    <button class="buy-ticket-btn" data-type="family">Купить</button>
+                    
+                </div>
+                <div class="ticket-card">
+                    <h3>VIP</h3>
+                    <p class="price">1000 руб</p>
+                    <p class="ticket-feature">Отдельная&nbsp;зона с&nbsp;морковным фуршетом</p>
+                    <button class="buy-ticket-btn" data-type="vip">Купить</button>
+                    
+                </div>
+            </div>
+        </section>
+
+        
+        
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-info--text">
+                    <img src="img/krol100.png" alt="КРОЛ100" class="footer-info--krol">
+                    <div class="footer-info--contacts">
+                        <p>Телефон: <a href="tel:+76767676767">+7 (676) 767-67-67</a></p>
+                        <p>Почта: <a href="mailto:krol100@festival.ru">krol100@festival.ru</a></p>
+                    </div>
+                    <div class="footer-info--date">
+                        <p>Дата проведения: 05.07.2026</p>
+                        <p>Г. Москва, ул. Центральная</p>
+                    </div>
+                </div>
+                <div class="footer-info--img">
+                    <img src="img/footer-bg.png" alt="Крол в баре">
+                </div>
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- Модальное окно для покупки билетов -->
+<div id="ticketModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 class="ticket-title">КУПИТЬ БИЛЕТ</h2>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="buyerName">Ваше имя</label>
+                <input type="text" id="buyerName" placeholder="Введите ваше имя">
+            </div>
+            <div class="form-group">
+                <label for="buyerPhone">Телефон</label>
+                <input type="tel" id="buyerPhone" placeholder="+7 (___) ___-__-__">
+            </div>
+            <div class="form-group">
+                <label for="ticketCategory">Выберите категорию</label>
+                <select id="ticketCategory">
+                    <option value="standard">Стандартный (500 руб)</option>
+                    <option value="family">Семейный (650 руб)</option>
+                    <option value="vip">VIP (1000 руб)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Количество билетов</label>
+                <div class="quantity-control">
+                    <button class="qty-btn" id="decreaseQty">-</button>
+                    <span class="qty-number" id="ticketQuantityDisplay">2</span>
+                    <button class="qty-btn" id="increaseQty">+</button>
+                </div>
+                <input type="hidden" id="ticketQuantity" value="2">
+            </div>
+            <button id="paymentButton" class="payment-btn">Оплатить</button>
+        </div>
+    </div>
+</div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

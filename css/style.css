@@ -1,0 +1,805 @@
+/* ===== ОБЪЯВЛЕНИЕ ПЕРЕМЕННЫХ ===== */
+:root {
+    /* Основные цвета */
+    --primary: #9F0706;
+    --primary-hover: #b10606;
+    
+    /* Фоновые цвета */
+    --bg-main: #000000;
+    
+    /* Текст */
+    --text-primary: #ffffff;
+    --text-muted: #666666;
+     
+    /* Шрифты */
+    --font-family: 'Inter', sans-serif;
+    
+    /* Максимальная ширина */
+    --max-width: 1728px;
+}
+
+/* ===== ОБЩИЕ СТИЛИ ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-weight: 400;
+}
+
+body {
+    padding-top: clamp(24px, 8vw, 122px);
+    font-family: var(--font-family);
+    font-weight: 400;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+/* ===== HEADER ===== */
+header {
+    background-color: var(--primary);
+    height: clamp(24px, 8vw, 122px);
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+}
+
+.header-container {
+    max-width: var(--max-width);
+    width: 90%;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    display: block;
+    line-height: 0;
+}
+
+.logo img {
+    width: clamp(60px, 25vw, 322px);
+    /* margin-right: 30%; */
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: clamp(8px, 3vw, 32px);
+    transition: color .3s;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+    border-bottom-color: var(--text-primary);
+}
+
+nav a.active {
+    border-bottom-color: var(--text-primary);
+}
+
+/* ===== MAIN КОНТЕНТ ===== */
+main {
+    max-width: var(--max-width);
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* ===== СЕКЦИЯ HERO ===== */
+.hero {
+    padding: clamp(80px, 25vw, 160px) 0;
+    text-align: center;
+}
+
+.hero img {
+    max-width: 1026px;
+    width: 100%;
+}
+
+.hero h1 {
+    font-size: clamp(14px, 3vw, 58px);
+    /* font-weight: 400; */
+    margin-top: clamp(20px, 10vw, 110px);
+    margin-bottom: clamp(20px, 10vw, 110px);
+}
+
+.buy-tickets-btn {
+    background-color: var(--primary);
+    color: var(--text-primary);
+    border: none;
+    padding: 16px 48px;
+    font-size: clamp(14px, 3vw, 50px);
+    cursor: pointer;
+    transition: background .3s, transform 0.2s;
+}
+
+.buy-tickets-btn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.02);
+}
+
+/* ===== СЕКЦИЯ О НАС ===== */
+.about {
+    padding-top: clamp(0px, 3vw, 110px);
+    text-align: center;
+    background-image: url(../img/about-bg.png);
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    min-height: clamp(220px, 50vw, 1050px);
+}
+
+.about h2 {
+    font-size: clamp(20px, 4vw, 82px);
+    margin-bottom: clamp(30px, 5vw, 116px);
+}
+
+.about-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(20px, 4vw, 80px);
+    max-width: clamp(200px, 50vw, 1000px);
+    margin: 0 auto;
+}
+
+.about-text {
+    font-size: clamp(12px, 3vw, 46px);
+    line-height: 1.1;
+    max-width: clamp(200px, 40vw, 700px);
+    margin: 0 auto;
+}
+
+.about-text:first-child {
+    margin-left: 0;
+}
+
+.about-text:last-child {
+    margin-right: 0;
+}
+/* ===== ПРОГРАММА ===== */
+.program {
+    padding: clamp(60px, 9vw, 270px) 0 clamp(20px, 7vw, 250px);
+}
+
+.program h2 {
+    font-size: clamp(28px, 5vw, 90px);
+    text-align: center;
+    margin-bottom: clamp(40px, 6vw, 175px);
+}
+
+.program-items {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: clamp(20px, 3vw, 50px);    
+}
+
+.program-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+}
+
+.program-item:last-child {
+    border-bottom: none;
+}
+
+.time {
+    font-size: clamp(24px, 4vw, 76px);
+    color: var(--primary);
+}
+
+.event {
+    text-align: center;
+    font-size: clamp(18px, 3vw, 56px);
+    line-height: 1.2;
+}
+
+/* ===== БИЛЕТЫ ===== */
+.tickets {
+    padding: clamp(28px, 5vw, 80px) 0;
+}
+
+.tickets h2 {
+    font-size: clamp(22px, 4vw, 66px);
+    text-align: center;
+    margin-bottom: clamp(22px, 4vw, 66px);
+}
+
+.tickets-grid {
+    display: flex;
+    justify-content: center;
+    gap: clamp(20px, 2vw, 60px);
+    margin: 0 auto;
+}
+
+.ticket-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-main);
+    padding: 24px;
+    text-align: center;
+    border: 8px solid var(--primary);
+    transition: all 0.3s ease;
+    max-width: 408px;
+    width: 100%;
+}
+
+.ticket-card:hover {
+    border-color: var(--text-primary);
+}
+
+.ticket-card h3 {
+    font-size: clamp(18px, 4vw, 50px);
+    margin-bottom: clamp(18px, 2vw, 120px);
+}
+
+.price {
+    font-size: clamp(18px, 4vw, 50px);
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: clamp(24px, 4vw, 60px);
+}
+
+.ticket-feature {
+    font-size: clamp(12px, 2vw, 32px);
+    margin-bottom: clamp(12px, 3vw, 36px);
+}
+
+.buy-ticket-btn {
+    margin-top: auto;
+    background: var(--primary);
+    color: var(--text-primary);
+    border: none;
+    padding: 8px 36px;
+    font-size: clamp(14px, 2vw, 40px);
+    cursor: pointer;
+    transition: background .3s, transform 0.2s;
+    margin-bottom: 16px;
+}
+
+.buy-ticket-btn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.05);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    padding: 110px 0 54px;
+}
+
+.footer-content {
+    max-width: var(--max-width);
+    width: 90%;
+    margin: 0 auto;
+}
+
+.footer-info {
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(20px, 3vw, 140px);
+}
+
+.footer-info--krol {
+    max-width: 756px;
+    width: 50vw;
+    margin-bottom: clamp(20px, 4vw, 60px);
+}
+
+.footer-info--contacts {
+    font-size: clamp(14px, 3vw, 44px);
+    margin-bottom: clamp(20px, 5vw, 80px);
+}
+
+.footer-info--contacts p:first-child {
+    margin-bottom: clamp(5px, 2vw, 25px);
+}
+
+.footer-info--date {
+    font-size: clamp(12px, 2.5vw, 38px);
+}
+
+.footer-info--date p:first-child {
+    margin-bottom: clamp(5px, 2vw, 25px);
+}
+
+.footer-info a {
+    color: var(--text-primary);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all .3s ease;
+}
+
+.footer-info a:hover {
+    color: var(--primary);
+    text-decoration: none;
+    border-bottom: 2px solid var(--primary);
+}
+
+.footer-info--img {
+    max-width: 40%;
+}
+
+.footer-info--img img {
+    width: 100%;
+}
+
+/* ===== СТРАНИЦА МЕРОПРИЯТИЯ ===== */
+.events-page {
+    padding: clamp(28px, 5vw, 90px) 0 clamp(24px, 4vw, 60px);
+}
+
+.events-page h1 {
+    font-size: clamp(24px, 4vw, 78px);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.events-subtitle {
+    text-align: center;
+    /* color: var(--primary); */
+    font-size: clamp(14px, 3vw, 62px);
+    margin-bottom: clamp(28px, 5vw, 100px);
+}
+
+.events-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.event-card {
+    width: 30%;
+    min-width: 240px;
+    max-width: 520px;
+    background-color: var(--bg-main);
+    border: 1px solid transparent;
+    text-align: center;
+    transition: transform .3s, border-color .3s;
+    cursor: pointer;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.event-card img {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.event-card h3 {
+    font-size: clamp(14px, 3vw, 54px);
+    margin-bottom: 8px;
+}
+
+.event-date {
+    font-size: clamp(14px, 3vw, 48px);
+    color: var(--primary);
+    margin: clamp(12px, 3vw, 36px) 0;
+}
+
+.register-btn:hover {
+    border: 1px solid var(--primary);
+}
+
+.completed-badge {
+    display: inline-block;
+    background: var(--text-primary);
+    padding: 14px 32px;
+    /* font-weight: var(--font-weight-semibold); */
+    color: var(--text-primary);
+}
+
+/* ===== СТРАНИЦА ПРОСТРАНСТВО ===== */
+.space-page {
+    padding: clamp(40px, 5vw, 60px) 0 clamp(20px, 5vw, 80px);
+}
+
+.space-page h2 {
+    font-size: clamp(20px, 5vw, 74px);
+    /* font-weight: var(--font-weight-extrabold); */
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.space-subtitle {
+    text-align: center;
+    font-size: clamp(20px, 3vw, 60px);
+    margin: clamp(20px, 3vw, 44px) auto clamp(40px, 6vw, 168px);
+}
+
+.space-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.tab-btn {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    border: none;
+    padding: 8px clamp(12px, 2vw, 24px);
+    font-size: clamp(18px, 2vw, 50px);
+    cursor: pointer;
+    transition: all .3s;
+    font-family: var(--font-family);
+    font-weight: 400;
+}
+
+.tab-btn:hover, .tab-btn.active {
+    color: var(--primary);
+}
+
+.space-gallery {
+    /* max-width: 1200px; */
+    margin: 0 auto;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn .3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.image-grid {
+    display: flex;
+    gap: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.image-grid img {
+    max-width: 47%;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== МОДАЛЬНЫЕ ОКНА ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fadeIn .3s ease;
+}
+
+.modal-content {
+    background-color: var(--bg-main);
+    margin: 5% auto;
+    padding: 40px;
+    max-width: 600px;
+    width: 90%;
+    border: 1px solid var(--primary);
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: -5px;
+    font-size: 50px;
+    /* font-weight: 400; */
+    color: var(--primary);
+    cursor: pointer;
+    transition: color .3s;
+}
+
+.close:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    margin-top: 40px;
+}
+
+/* Стили для полей ввода в модальных окнах */
+.modal-body .form-group {
+    margin-bottom: 40px;
+}
+
+.modal-body .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    /* font-weight: 400; */
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.modal-body .form-group input,
+.modal-body .form-group select {
+    width: 100%;
+    padding: 10px 20px;
+    background: var(--bg-main);
+    border: 1px solid var(--primary);
+    color: var(--text-primary);
+    font-size: 16px;
+    font-family: var(--font-family);
+    font-weight: 400;
+    transition: border-color .3s;
+}
+
+.modal-body .form-group input:focus,
+.modal-body .form-group select:focus {
+    outline: none;
+    border-color: var(--text-primary);
+}
+
+.modal-body .form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.modal-body .form-group select option {
+    color: var(--text-primary);
+}
+
+.ticket-title {
+    text-align: center;
+    font-size: 28px;
+}
+
+/* Стили для количества билетов */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+}
+
+.qty-btn {
+    background: transparent;
+    color: var(--text-primary);
+    border: none;
+    font-size: 50px;
+    /* font-weight: 400px; */
+    width: 60px;
+    height: 60px;
+    line-height: 0.6;
+    padding-bottom: 6px;
+    cursor: pointer;
+    transition: background .3s;
+    font-family: var(--font-family);
+    font-weight: 400;
+}
+
+.qty-number {
+    font-size: 30px;
+    /* font-weight: 400; */
+    min-width: 40px;
+    text-align: center;
+    color: var(--text-primary);
+    background: var(--bg-main);
+    border: 1px solid var(--primary);
+    padding: 4px 4px 2px;
+}
+
+/* Кнопка оплаты */
+.payment-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary);
+    color: var(--text-primary);
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background .3s, transform 0.2s;
+    font-family: var(--font-family);
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+.payment-btn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.02);
+}
+
+.payment-btn:disabled {
+    background: var(--bg-main);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Стили для модального окна регистрации */
+.event-modal {
+    width: 1300px;
+    max-width: 90%;
+    display: flex;
+    /* justify-content: space-between; */
+}
+.event-modal h2 {
+    font-size: clamp(22px, 4vw, 64px);
+    line-height: 1;
+    margin-bottom: clamp(20px, 4vw, 80px);
+    /* color: var(--primary); */
+}
+
+.event-modal--img {
+    width: 40%;
+}
+
+.event-modal--img img {
+    width: 100%;
+}
+
+.event-modal--main {
+    display: flex;
+    flex-direction: column;
+    max-width: 570px;
+    width: 55%;
+    max-height: 717px;
+    margin-left: clamp(24px, 4vw, 60px);
+}
+
+.event-modal-date {
+    font-size: clamp(12px, 2vw, 34px);
+    margin-bottom: clamp(12px, 2.5vw, 40px);
+    max-width: 500px;
+}
+
+.event-modal-info {
+    font-size: clamp(12px, 2vw, 34px);
+    margin-bottom: clamp(12px, 2.5vw, 40px);
+}
+
+.event-modal-gift {
+    font-size: clamp(12px, 2vw, 34px);
+}
+
+.register-action-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary);
+    color: var(--text-primary);
+    border: none;
+    font-size: clamp(12px, 2.5vw, 40px);
+    /* font-weight: var(--font-weight-bold); */
+    cursor: pointer;
+    transition: background .3s, transform 0.2s;
+    font-family: var(--font-family);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: auto;
+}
+
+.register-action-btn:hover {
+    background: var(--primary-hover);
+    transform: scale(1.02);
+}
+
+.register-action-btn:disabled {
+    background: var(--bg-main);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1280px) {
+    .tickets-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .ticket-card {
+        border-width: 4px;
+    }
+}
+
+@media (max-width: 768px) {
+    .program-items {
+        flex-direction: column;
+    }
+    .program-item {
+        flex-direction: row;
+        justify-content: center;
+    }
+    .event {
+        text-align: left;
+        width: 40%;
+    }
+    .buy-tickets-btn {
+        width: 100%;
+    }
+
+    .about {
+        background-size: cover;
+    }
+    .tab-btn {
+        padding: 8px;
+        font-size: clamp(12px, 2vw, 30px);
+    }
+    .space-tabs {
+        gap: 4px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 580px) {
+    .event {
+        width: 48%;
+    }
+} 
+
+@media (max-width: 480px) {
+    nav {
+        gap: 20px;
+    }
+    .event {
+        width: 60%;
+    }
+    .footer-info {
+        flex-direction: column;
+    }
+    .footer-info--krol {
+        width: 80vw;
+    }
+    .footer-info--img {
+        max-width: 100%;
+    }
+    .modal-content {
+        padding: 40px 10px;
+    }
+    .close {
+        right: 10px;
+    }
+    .modal-body {
+        margin-top: 30px;
+    }
+    .modal-body .form-group {
+        margin-bottom: 30px;
+    }
+    .modal-body .form-group label {
+        font-size: 14px;
+    }
+    .ticket-title {
+        font-size: 18px;
+    }
+    .event-modal {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+    .event-modal--img {
+        width: 50%;
+        margin-top: 20px;
+    }
+    .event-modal--main {
+        width: 90%;
+        margin-left: 0;
+    }
+    .register-action-btn {
+        margin-top: 20px;
+    }
+} 
